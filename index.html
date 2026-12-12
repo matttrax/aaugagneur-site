@@ -178,7 +178,7 @@ for(const a of N){const h=a===hov;x.fillStyle=a.s?'#7ee0b5':a.l?'#3fae86':'#2f9f
  if(a.l){x.fillStyle=a.s?(h?'#fff':'rgba(228,250,240,.95)'):'rgba(168,205,189,.65)';x.font=`${a.s?14:12}px "Courier New",monospace`.replace(/\d+/,m=>m*u);const tw=x.measureText(a.l).width,lx=a.x+11*u+tw>W-8*u?a.x-11*u-tw:a.x+11*u;x.fillText(a.l,lx,a.y-8*u)}}}
 const io=new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!run){run=true;requestAnimationFrame(frame)}else if(!v)run=false});io.observe(box);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)run=false;else if(!run){run=true;requestAnimationFrame(frame)}});
-addEventListener('resize',init);init();requestAnimationFrame(frame);
+let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;init()}});init();requestAnimationFrame(frame);
 if(reduce){run=true}
 })();
 </script>
